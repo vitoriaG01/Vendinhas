@@ -50,7 +50,7 @@ namespace Vendinhas.Services
                     idade--;
                 }
 
-                //ve se o cliente tem maior de 18 anos
+                //ve se o cliente tem mais de 18 anos
                 if (idade < 18)
                 {
                     resultados.Add(new ValidationResult(
@@ -63,6 +63,7 @@ namespace Vendinhas.Services
                 .ToList();
         }
 
+        // calcula o total da divida de cada cliente
         public List<Cliente> ListarClientes()
         {
             using (var banco = new VendinhaDbContext())
@@ -82,6 +83,7 @@ namespace Vendinhas.Services
             }
         }
 
+        //busca o id do cliente
         public Cliente? BuscarCliente(int id)
         {
             using (var banco = new VendinhaDbContext())
@@ -90,6 +92,7 @@ namespace Vendinhas.Services
             }
         }
 
+        //cadastra e verifica se o cpf é duplicado
         public bool CadastrarCliente(Cliente cliente)
         {
             //remove os espacos antes antes e depois do email
@@ -107,6 +110,7 @@ namespace Vendinhas.Services
 
             using (var banco = new VendinhaDbContext())
             {
+                //ve se tem um cliente com essse cpf
                 bool existe = banco.Clientes.Any(c => c.CPF == cliente.CPF);
 
                 if (existe)
@@ -138,6 +142,7 @@ namespace Vendinhas.Services
 
             using (var banco = new VendinhaDbContext())
             {
+                //ve se ja tem algume com esse cpf
                 bool existe = banco.Clientes.Any(c => 
                     c.CPF == cliente.CPF && c.Id != cliente.Id);
 
@@ -146,6 +151,7 @@ namespace Vendinhas.Services
                     return false;
                 }
 
+                //busca o cliente q vai ser atualizado
                 var clienteBanco = banco.Clientes.FirstOrDefault(c => 
                     c.Id == cliente.Id);
 
@@ -154,6 +160,7 @@ namespace Vendinhas.Services
                     return false;
                 }
 
+                //atualiza os dados do cliente
                 clienteBanco.NomeCompleto = cliente.NomeCompleto;
                 clienteBanco.CPF = cliente.CPF;
                 clienteBanco.DataNascimento = cliente.DataNascimento;
@@ -177,6 +184,7 @@ namespace Vendinhas.Services
                 }
 
                 //Ve se o cliente possui uma divida cadastrada
+                //e se tiver nao deixa excuir
                 bool possuiDividas = banco.Dividas.Any(d => d.ClientId == id);
 
                 if (possuiDividas)

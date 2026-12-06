@@ -9,9 +9,11 @@ namespace Vendinhas.Validacoes
     {
         public static bool Validar(string cpf)
         {
+            //ve se o cpf esta vazio
             if (string.IsNullOrWhiteSpace(cpf))
                 return false;
 
+            //remove tracos e caracteres q nao sejam os numeros
             cpf = new string(cpf.Where(char.IsDigit).ToArray());
 
             if (cpf.Length != 11)

@@ -29,6 +29,7 @@ namespace Vendinhas.Services
 
         public List<Divida> ListarDividas(int clienteId)
         {
+            //buysca as dividas ligadas ao cliente informado
             using (var banco = new VendinhaDbContext())
             {
                 return banco.Dividas
@@ -59,6 +60,7 @@ namespace Vendinhas.Services
                         "O cliente selecionado não existe.");
                 }
 
+                //ve se o cliente ja temum divida em aberto
                 bool existeDivida = banco.Dividas
                     .Any(d => d.ClientId == divida.ClientId && !d.Paga);
                 if (existeDivida)
@@ -66,10 +68,12 @@ namespace Vendinhas.Services
                     return false;
                 }
 
+                //defini os dados iniciais da divida
                 divida.DataCriacao = DateTime.UtcNow;
                 divida.Paga = false;
                 divida.DataPagamento = null;
 
+                //salva a divida no banco
                 banco.Dividas.Add(divida);
                 banco.SaveChanges();
 
@@ -81,6 +85,7 @@ namespace Vendinhas.Services
         {
             using (var banco = new VendinhaDbContext())
             {
+                //busca a divida pelo id
                 var divida = banco.Dividas.FirstOrDefault(d => d.Id == id);
 
                 if (divida == null)
@@ -88,11 +93,13 @@ namespace Vendinhas.Services
                     return false;
                 }
 
+                //nao deixa uma divida paga ser paga novamente
                 if (divida.Paga)
                 {
                     return false;
                 }
 
+                //marca divida como paaga e guarda a data
                 divida.Paga = true;
                 divida.DataPagamento = DateTime.UtcNow;
 
