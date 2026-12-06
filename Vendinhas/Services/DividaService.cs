@@ -3,11 +3,30 @@ using System.Collections.Generic;
 using System.Linq;
 using Vendinhas.Models;
 using Vendinhas.Contexts;
+using System.ComponentModel.DataAnnotations;
 
 namespace Vendinhas.Services
 {
     public class DividaService
     {
+        //executa as validacoes
+        public List<string> ValidarDivida(Divida divida)
+        {
+            var contexto = new ValidationContext(divida);
+            var resultados = new List<ValidationResult>();
+
+            Validator.TryValidateObject(
+                divida,
+                contexto,
+                resultados,
+                validateAllProperties : true
+            );
+
+            return resultados
+                .Select(r => r.ErrorMessage ?? "Dados inválidos.")
+                .ToList();
+        }
+
         public List<Divida> ListarDividas(int clienteId)
         {
             using (var banco = new VendinhaDbContext())
@@ -20,10 +39,28 @@ namespace Vendinhas.Services
 
         public bool CadastrarDivida(Divida divida)
         {
+            var erros = ValidarDivida(divida);
+
+            if (erros.Any())
+            {
+                throw new ValidationException(
+                    string.Join("\n", erros));
+            }
+
             using (var banco = new VendinhaDbContext())
             {
-                bool existeDivida = banco.Dividas.Any(d => d.ClientId == divida.ClientId && d.Paga == false);
+                // verifica se o cliente existe
+                bool clienteExiste = banco.Clientes
+                        .Any(c => c.Id == divida.ClientId);
 
+                if (!clienteExiste)
+                {
+                    throw new ValidationException(
+                        "O cliente selecionado não existe.");
+                }
+
+                bool existeDivida = banco.Dividas
+                    .Any(d => d.ClientId == divida.ClientId && !d.Paga);
                 if (existeDivida)
                 {
                     return false;
