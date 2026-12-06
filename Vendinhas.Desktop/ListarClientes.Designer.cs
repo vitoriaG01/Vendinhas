@@ -1,6 +1,6 @@
 ﻿namespace Vendinhas.Desktop
 {
-    partial class ListaClientes
+    partial class ListarClientes
     {
         /// <summary>
         /// Required designer variable.
