@@ -16,7 +16,9 @@ namespace Vendinhas.Desktop
         {
             InitializeComponent();
 
-            cmbClientes.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbClientes.DropDownStyle = ComboBoxStyle.DropDown;
+            cmbClientes.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            cmbClientes.AutoCompleteSource = AutoCompleteSource.ListItems;
 
             CarregarClientes();
         }
@@ -87,6 +89,7 @@ namespace Vendinhas.Desktop
         {
             if (cmbClientes.SelectedIndex <= 0)
             {
+                cmbClientes.Text = "";
                 dgvDividas.DataSource = null;
                 return;
             }
