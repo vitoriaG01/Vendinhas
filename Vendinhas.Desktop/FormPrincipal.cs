@@ -14,7 +14,7 @@ namespace Vendinhas.Desktop
 
         private void btnClientes_Click(object sender, EventArgs e)
         {
-            ListaClientes lista = new ListaClientes();
+            ListarClientes lista = new ListarClientes();
 
             lista.ShowDialog();
         }
