@@ -22,5 +22,22 @@ namespace Vendinhas.Contexts
 
             optionsBuilder.UseNpgsql(connectionString);
         }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // impede CPF duplicados
+            modelBuilder.Entity<Cliente>()
+                .HasIndex(c => c.CPF)
+                .IsUnique();
+
+            // configura relacionamento ciente e divida 
+            modelBuilder.Entity<Divida>()
+                .HasOne<Cliente>()
+                .WithMany()
+                .HasForeignKey(d => d.ClientId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
     }
 }
