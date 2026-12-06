@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 using System.Windows.Forms;
 using Vendinhas.Models;
 using Vendinhas.Services;
@@ -28,7 +22,7 @@ namespace Vendinhas.Desktop
 
             txtNome.Text = cliente.NomeCompleto;
             txtCPF.Text = cliente.CPF;
-            dtpNascimento.Value = cliente.DataNascimento.ToLocalTime();
+            dtpNascimento.Value = cliente.DataNascimento.Date;
             txtEmail.Text = cliente.Email;
 
             btnCadastrar.Text = "Salvar alterações";
@@ -57,26 +51,34 @@ namespace Vendinhas.Desktop
 
             ClienteService service = new ClienteService();
 
-            bool resultado;
+            try
+            {
+                bool resultado;
 
-            if (idCliente == 0)
-            {
-                resultado = service.CadastrarCliente(cliente);
-            }
-            else
-            {
-                cliente.Id = idCliente;
-                resultado = service.AtualizarCliente(cliente);
-            }
+                if (idCliente == 0)
+                {
+                    resultado = service.CadastrarCliente(cliente);
+                }
+                else
+                {
+                    cliente.Id = idCliente;
+                    resultado = service.AtualizarCliente(cliente);
+                }
 
-            if (resultado)
-            {
-                MessageBox.Show("Cliente salvo com sucesso!");
-                this.Close();
+                if (resultado)
+                {
+                    MessageBox.Show("Cliente salvo com sucesso!");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Já existe um cliente com esse CPF!");
+                }
             }
-            else
+            catch (ValidationException ex)
             {
-                MessageBox.Show("Já existe um cliente com esse CPF!");
+                MessageBox.Show(ex.Message, "Erro de validação",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -98,6 +100,11 @@ namespace Vendinhas.Desktop
         private void btnVoltar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void txtCPF_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

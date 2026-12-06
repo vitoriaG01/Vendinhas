@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using Vendinhas.Models;
 using Vendinhas.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace Vendinhas.Desktop
 {
@@ -32,12 +33,6 @@ namespace Vendinhas.Desktop
 
         private void btnSalvar_Click(object sender, EventArgs e)
         {
-            if (nudValor.Value <= 0)
-            {
-                MessageBox.Show("Informe um valor maior que zero!");
-                return;
-            }
-
             Divida divida = new Divida();
 
             divida.ClientId = clienteId;
@@ -45,17 +40,33 @@ namespace Vendinhas.Desktop
 
             DividaService service = new DividaService();
 
-            bool resultado = service.CadastrarDivida(divida);
+            try
+            {
+                bool resultado = service.CadastrarDivida(divida);
 
-            if (resultado)
-            {
-                MessageBox.Show("Dívida cadastrada com sucesso!");
-                this.Close();
+                if (resultado)
+                {
+                    MessageBox.Show("Dívida cadastrada com sucesso!");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Este cliente ja possui uma dívida em aberto!");
+                }
             }
-            else
+            catch (ValidationException ex)
             {
-                MessageBox.Show("Este cliente ja possui uma dívida em aberto!");
+                MessageBox.Show(
+                    ex.Message,
+                    "Atenção",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
             }
+        }
+
+        private void btnVoltar_click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

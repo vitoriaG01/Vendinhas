@@ -109,6 +109,7 @@
             txtCPF.Name = "txtCPF";
             txtCPF.Size = new Size(350, 25);
             txtCPF.TabIndex = 5;
+            txtCPF.TextChanged += txtCPF_TextChanged;
             // 
             // txtEmail
             // 

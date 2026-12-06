@@ -99,6 +99,7 @@
             btnCancelar.TabIndex = 4;
             btnCancelar.Text = "Voltar";
             btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Click += btnVoltar_click;
             // 
             // CadastroDivida
             // 
