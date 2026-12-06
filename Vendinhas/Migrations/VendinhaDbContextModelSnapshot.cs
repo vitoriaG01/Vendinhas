@@ -47,6 +47,9 @@ namespace Vendinhas.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CPF")
+                        .IsUnique();
+
                     b.ToTable("Clientes");
                 });
 
@@ -75,7 +78,18 @@ namespace Vendinhas.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClientId");
+
                     b.ToTable("Dividas");
+                });
+
+            modelBuilder.Entity("Vendinhas.Models.Divida", b =>
+                {
+                    b.HasOne("Vendinhas.Models.Cliente", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
