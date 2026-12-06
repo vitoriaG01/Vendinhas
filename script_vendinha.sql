@@ -44,3 +44,35 @@ BEGIN
 END $EF$;
 COMMIT;
 
+START TRANSACTION;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261205234612_AdicionarRestricoesClienteDivida') THEN
+    CREATE INDEX "IX_Dividas_ClientId" ON "Dividas" ("ClientId");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261205234612_AdicionarRestricoesClienteDivida') THEN
+    CREATE UNIQUE INDEX "IX_Clientes_CPF" ON "Clientes" ("CPF");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261205234612_AdicionarRestricoesClienteDivida') THEN
+    ALTER TABLE "Dividas" ADD CONSTRAINT "FK_Dividas_Clientes_ClientId" FOREIGN KEY ("ClientId") REFERENCES "Clientes" ("Id") ON DELETE RESTRICT;
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261205234612_AdicionarRestricoesClienteDivida') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261205234612_AdicionarRestricoesClienteDivida', '10.0.14');
+    END IF;
+END $EF$;
+COMMIT;
+
