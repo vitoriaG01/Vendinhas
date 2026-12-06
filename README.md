@@ -19,7 +19,14 @@ Com ele, é possível cadastrar pessoas, atualizar seus dados, lançar novas dí
 - Cadastrar novos clientes com nome completo, CPF, data de nascimento e e-mail.
 - Listar, editar e excluir clientes.
 - Calcular a idade automaticamente com base na data de nascimento.
+<<<<<<< Updated upstream
 - Mostrar o valor total das dívidas que cada cliente possui em aberto.
+=======
+- Mostrar o valor total das dívidas em aberto de cada cliente.
+- Ordenar os clientes pelo maior valor de dívida para o menor.
+- Pesquisar clientes pelo nome.
+- Exibir os clientes em páginas de até 10 registros.
+>>>>>>> Stashed changes
 
 ### Dívidas
 
@@ -33,8 +40,18 @@ Com ele, é possível cadastrar pessoas, atualizar seus dados, lançar novas dí
 Para evitar erros e registros duplicados, o sistema possui algumas regras:
 
 - Não permite cadastrar dois clientes com o mesmo CPF.
+<<<<<<< Updated upstream
 - Não permite cadastrar uma nova dívida para um cliente que já possui uma dívida em aberto.
 - Não permite registrar novamente o pagamento de uma dívida que já foi paga.
+=======
+- Valida o CPF informado.
+- Não permite cadastrar clientes com data de nascimento futura.
+- Exige que o cliente tenha pelo menos 18 anos.
+- Permite deixar o e-mail vazio, mas valida o formato quando preenchido.
+- Não permite cadastrar uma nova dívida para um cliente que já possui uma dívida em aberto.
+- Não permite registrar novamente o pagamento de uma dívida que já foi paga.
+- Não permite excluir clientes que possuem dívidas cadastradas, preservando o histórico financeiro.
+>>>>>>> Stashed changes
 
 ## Banco de Dados
 
@@ -71,4 +88,8 @@ O arquivo `script_vendinha.sql` contém os comandos SQL para criar a estrutura d
 A solução está dividida em dois projetos principais:
 
 - **Vendinhas:** contém os modelos, os serviços com as regras do sistema, o contexto do banco de dados e as migrations.
+<<<<<<< Updated upstream
 - **Vendinhas.Desktop:** contém as telas e toda a parte visual da aplicação, desenvolvida com Windows Forms.
+=======
+- **Vendinhas.Desktop:** contém as telas e toda a parte visual da aplicação, desenvolvida com Windows Forms.
+>>>>>>> Stashed changes
